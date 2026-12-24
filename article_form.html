@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}{{ tr('write') }}{% endblock %}
+{% block body %}<main class="form-wrap"><form class="editor" method="post" enctype="multipart/form-data">
+<h1>{% if item %}{{ tr('edit') }}{% else %}{{ tr('new_article') }}{% endif %}</h1>
+<label>{{ tr('title') }}</label><input name="title" required value="{{ item.title if item else '' }}">
+<label>{{ tr('summary') }}</label><textarea name="summary" rows="3">{{ item.summary if item else '' }}</textarea>
+<label>{{ tr('category') }}</label><select name="category">{% for cat in categories %}<option {% if item and item.category==cat %}selected{% endif %}>{{ cat }}</option>{% endfor %}</select>
+<label>{{ tr('content') }}</label><textarea name="content" rows="12" required>{{ item.content if item else '' }}</textarea>
+<label>{{ tr('author') }}</label><input name="author" value="{{ item.author if item else 'MUTARA News' }}">
+<label>{{ tr('photo') }}</label><input type="file" name="image" accept="image/*">
+{% if item and item.image %}<p>Current image: {{ item.image }}</p>{% endif %}
+<button class="primary">{{ tr('save') }}</button> <a class="outline" href="{{ url_for('dashboard') }}">{{ tr('cancel') }}</a>
+</form></main>{% endblock %}

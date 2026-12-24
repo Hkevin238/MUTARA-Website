@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title }} | MUTARA News{% endblock %}
+{% block body %}
+<main class="container article-layout"><article class="article-main">
+  <small class="muted">{{ category_name(article.category) }} · {{ article.created_at }} · {{ article.author }}</small>
+  <h1>{{ article.title }}</h1><p class="summary">{{ article.summary }}</p>
+  {% if article.image %}<img class="article-image" src="{{ url_for('static', filename=article.image) }}" alt="">{% endif %}
+  <div class="article-content">{{ article.content }}</div><p class="muted">{{ tr('readers') }}: {{ article.views + 1 }}</p>
+</article><aside class="side-news"><h3>{{ tr('related') }}</h3>{% for item in related %}<a class="side-item" href="{{ url_for('article', article_id=item.id) }}"><small>{{ category_name(item.category) }}</small><b>{{ item.title }}</b></a>{% endfor %}</aside></main>
+{% endblock %}

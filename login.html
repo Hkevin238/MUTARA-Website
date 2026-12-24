@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}{{ tr('login_title') }}{% endblock %}
+{% block body %}<main class="auth-wrap"><form class="auth-card" method="post"><h1>{{ tr('login_title') }}</h1><p>{{ tr('login_help') }}</p>
+{% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+<label>{{ tr('username') }}</label><input name="username" required><label>{{ tr('password') }}</label><input type="password" name="password" required>
+<button class="primary">{{ tr('login') }}</button><a href="/">{{ tr('back') }}</a></form></main>{% endblock %}

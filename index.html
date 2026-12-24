@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ tr('home') }} | MUTARA News{% endblock %}
+{% block body %}
+<main class="container">
+  {% if breaking %}<div class="breaking"><span>{{ tr('live') }}</span><a href="{{ url_for('article', article_id=breaking.id) }}">{{ breaking.title }}</a></div>{% endif %}
+  {% if selected_category %}<h2 class="section-title">{{ category_name(selected_category) }}</h2>{% elif q %}<h2 class="section-title">{{ tr('results') }}: {{ q }}</h2>{% endif %}
+  {% if featured %}
+  <section class="lead-grid">
+    <a class="featured" href="{{ url_for('article', article_id=featured.id) }}">
+      {% if featured.image %}<img src="{{ url_for('static', filename=featured.image) }}" alt="">{% else %}<div class="placeholder large">{{ tr('news') }}</div>{% endif %}
+      <div class="feature-caption"><small>{{ category_name(featured.category) }} · {{ featured.created_at }}</small><h1>{{ featured.title }}</h1><p>{{ featured.summary }}</p></div>
+    </a>
+    <aside class="side-news"><h3>{{ tr('latest') }}</h3>
+      {% for item in side_articles %}<a class="side-item" href="{{ url_for('article', article_id=item.id) }}"><small>{{ category_name(item.category) }} · {{ item.created_at }}</small><b>{{ item.title }}</b><span>{{ item.summary }}</span></a>{% endfor %}
+    </aside>
+    <aside class="ad-box"><div class="ad-art">{{ tr('advert') }}<small>{{ tr('advert_here') }}</small></div><p>{{ tr('advertise') }}</p></aside>
+  </section>
+  {% else %}<p>{{ tr('no_news') }}</p>{% endif %}
+  {% if latest %}<h2 class="section-title">{{ tr('more') }}</h2><section class="news-grid">
+    {% for item in latest %}<a class="news-card" href="{{ url_for('article', article_id=item.id) }}">
+      {% if item.image %}<img src="{{ url_for('static', filename=item.image) }}" alt="">{% else %}<div class="placeholder">MUTARA</div>{% endif %}
+      <div><small>{{ category_name(item.category) }} · {{ item.created_at }}</small><h3>{{ item.title }}</h3><p>{{ item.summary }}</p></div>
+    </a>{% endfor %}
+  </section>{% endif %}
+</main>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}{{ tr('dashboard') }}{% endblock %}
+{% block body %}<main class="container admin"><div class="admin-head"><div><h1>{{ tr('dashboard') }}</h1><p>{{ tr('welcome') }}, {{ session.admin_username }}.</p></div><div><a class="primary link-button" href="{{ url_for('new_article') }}">+ {{ tr('write') }}</a> <a class="outline" href="{{ url_for('logout') }}">{{ tr('logout') }}</a></div></div>
+{% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+<div class="stats"><div><b>{{ total }}</b><span>{{ tr('all_articles') }}</span></div><div><b>{{ views }}</b><span>{{ tr('views') }}</span></div></div>
+<h2>{{ tr('all_articles') }}</h2><div class="table-wrap"><table><tr><th>{{ tr('title') }}</th><th>{{ tr('category') }}</th><th>Date</th><th>Actions</th></tr>
+{% for item in articles %}<tr><td>{{ item.title }}</td><td>{{ category_name(item.category) }}</td><td>{{ item.created_at }}</td><td><a href="{{ url_for('edit_article', article_id=item.id) }}">{{ tr('edit') }}</a><form class="inline" method="post" action="{{ url_for('delete_article', article_id=item.id) }}" onsubmit="return confirm('Are you sure?')"><button class="delete">{{ tr('delete') }}</button></form></td></tr>{% endfor %}
+</table></div></main>{% endblock %}
